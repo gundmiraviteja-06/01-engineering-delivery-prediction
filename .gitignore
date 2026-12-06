@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --------------------------------------------------
+# Engineering Delivery Prediction - Project specific
+# --------------------------------------------------
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Raw datasets
+data/raw/
+
+# Processed datasets
+data/processed/
+
+# Quarantine datasets
+data/quarantine/
+
+# Pipeline logs
+logs/
+
+# Historical data snapshots
+data/snapshots/
+
+# Local VS Code settings
+.vscode/
