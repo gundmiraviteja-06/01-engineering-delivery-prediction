@@ -114,3 +114,31 @@ SNAPSHOT_METADATA_FILE_PATH = (
     SNAPSHOT_DATA_DIR
     / "extraction_metadata.json"
 )
+
+# --------------------------------------------------
+# Incremental ingestion configuration
+# --------------------------------------------------
+
+INCREMENTAL_DATA_DIR = DATA_DIR / "incremental"
+
+WATERMARK_FILE_PATH = (
+    INCREMENTAL_DATA_DIR / "watermark.json"
+)
+
+INCREMENTAL_RAW_FILE_PATH = (
+    INCREMENTAL_DATA_DIR / "incremental_raw.json"
+)
+
+INCREMENTAL_METADATA_FILE_PATH = (
+    INCREMENTAL_DATA_DIR / "incremental_metadata.json"
+)
+
+INITIAL_WATERMARK = "2026-12-01T00:00:00+00:00"
+
+LOOKBACK_DAYS = 3
+
+
+INCREMENTAL_QUARANTINE_FILE_PATH = (
+    INCREMENTAL_DATA_DIR
+    / "incremental_quarantine.parquet"
+)

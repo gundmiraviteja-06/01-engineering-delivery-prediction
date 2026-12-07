@@ -247,3 +247,6 @@ data/snapshots/
 
 # Local VS Code settings
 .vscode/
+
+# Incremental ingestion datasets and state
+data/incremental/

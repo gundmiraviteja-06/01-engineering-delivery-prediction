@@ -283,7 +283,8 @@ def fetch_historical_prs(
     headers,
     start_date,
     end_date,
-    logger
+    logger,
+    state="closed"
 ):
 
     start_date = date.fromisoformat(start_date)
@@ -301,7 +302,7 @@ def fetch_historical_prs(
     while True:
 
         params = {
-            "state": "closed",
+            "state": state,
             "per_page": PER_PAGE,
             "page": page,
             "sort": "created",
@@ -684,7 +685,7 @@ def quarantine_invalid_records(df, logger):
 # 8. Data quality validation
 # --------------------------------------------------
 
-def validate_data(df, logger):
+def validate_data(df, logger, incremental=False):
 
     logger.info("Starting data quality validation")
 
@@ -710,9 +711,11 @@ def validate_data(df, logger):
         "author",
         "state",
         "created_at",
-        "updated_at",
-        "closed_at"
+        "updated_at"
     ]
+
+    if not incremental:
+        mandatory_columns.append("closed_at")
 
     try:
 
@@ -766,8 +769,14 @@ def validate_data(df, logger):
 
         # 5. Validate PR state
 
+        allowed_states = (
+            ["open", "closed"]
+            if incremental
+            else ["closed"]
+        )
+
         invalid_state_count = (
-            df["state"] != "closed"
+            ~df["state"].isin(allowed_states)
         ).sum()
 
         if invalid_state_count > 0:
@@ -775,6 +784,34 @@ def validate_data(df, logger):
             raise ValueError(
                 f"Invalid PR states found: "
                 f"{invalid_state_count}"
+            )
+
+        # Closed PRs must have a closure timestamp
+
+        missing_closed_count = (
+            (df["state"] == "closed")
+            & df["closed_at"].isna()
+        ).sum()
+
+        if missing_closed_count > 0:
+
+            raise ValueError(
+                f"Closed PRs missing closure timestamp: "
+                f"{missing_closed_count}"
+            )
+
+        # Open PRs must not have a merge timestamp
+
+        invalid_open_merged_count = (
+            (df["state"] == "open")
+            & df["merged_at"].notna()
+        ).sum()
+
+        if invalid_open_merged_count > 0:
+
+            raise ValueError(
+                f"Open PRs with merge timestamp: "
+                f"{invalid_open_merged_count}"
             )
 
         # 6. Validate chronological consistency
@@ -815,20 +852,30 @@ def validate_data(df, logger):
 
         # 7. Validate historical date range
 
+                # 7. Validate extraction date range
+
         start_date = pd.Timestamp(
             START_DATE,
             tz="UTC"
         )
 
-        end_date = pd.Timestamp(
-            END_DATE,
-            tz="UTC"
-        )
+        if incremental:
 
-        invalid_date_count = (
-            (df["created_at"] < start_date)
-            | (df["created_at"] >= end_date)
-        ).sum()
+            invalid_date_count = (
+                df["created_at"] < start_date
+            ).sum()
+
+        else:
+
+            end_date = pd.Timestamp(
+                END_DATE,
+                tz="UTC"
+            )
+
+            invalid_date_count = (
+                (df["created_at"] < start_date)
+                | (df["created_at"] >= end_date)
+            ).sum()
 
         if invalid_date_count > 0:
 
@@ -1134,9 +1181,9 @@ def save_metadata(
         )
 
         write_json_atomic(
-        metadata,
-        METADATA_FILE_PATH
-)
+            metadata,
+            METADATA_FILE_PATH
+        )
 
         logger.info(
             f"Metadata saved: {METADATA_FILE_PATH}"
@@ -1171,7 +1218,7 @@ def main(mode="api"):
 
     try:
 
-                # Step 1: Validate execution mode
+        # Step 1: Validate execution mode
 
         if mode not in ("api", "local"):
 
