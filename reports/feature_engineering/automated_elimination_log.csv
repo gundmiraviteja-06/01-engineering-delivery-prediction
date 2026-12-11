@@ -1,0 +1,14 @@
+Iteration,Removed_Feature,VIF_At_Removal,Remaining_Features
+1,repo_filled_avg_hours_90d,4057.79611597559,30
+2,author_type_prior_merged_count,3239.7384749681946,29
+3,author_type_filled_median_hours,737.8050777799209,28
+4,repo_filled_avg_hours,457.1569157874156,27
+5,author_merged_count_90d,224.58720716006812,26
+6,author_smoothed_avg_hours_90d,116.86621062095384,25
+7,repo_filled_median_hours,111.74801649722744,24
+8,author_pr_count_30d,71.32339654354452,23
+9,is_bot,42.12295428724203,22
+10,author_pr_count_90d,21.305124305762043,21
+11,repo_filled_avg_hours_30d,20.965107049723986,20
+12,author_smoothed_avg_hours,16.789264524786052,19
+13,repo_merged_count_90d,11.659235906515237,18

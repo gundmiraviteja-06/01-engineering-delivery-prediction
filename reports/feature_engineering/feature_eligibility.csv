@@ -1,0 +1,70 @@
+Column,Category,Data_Type,Missing_Count,Unique_Count,Eligible_For_Initial_X
+pr_number,Metadata,int64,0,12041,False
+title,Excluded,str,0,11414,False
+state,Excluded,str,0,2,False
+author,Metadata,str,0,1372,False
+author_type,Metadata,str,0,2,False
+created_at,Metadata,"datetime64[us, UTC]",0,12019,False
+updated_at,Excluded,"datetime64[us, UTC]",0,11861,False
+closed_at,Excluded,"datetime64[us, UTC]",1034,10983,False
+merged_at,Metadata,"datetime64[us, UTC]",3513,8528,False
+author_association,Excluded,str,0,4,False
+base_branch,Excluded,str,0,107,False
+head_branch,Excluded,str,0,11636,False
+draft,Excluded,bool,0,2,False
+labels,Excluded,str,0,2398,False
+creation_hour,Excluded,int32,0,24,False
+creation_day_of_week,Excluded,int32,0,7,False
+creation_day_of_month,Candidate Feature,int32,0,31,True
+creation_month,Excluded,int32,0,9,False
+is_weekend,Candidate Feature,int64,0,2,True
+is_bot,Candidate Feature,int64,0,2,True
+creation_hour_sin,Candidate Feature,float64,0,21,True
+creation_hour_cos,Candidate Feature,float64,0,22,True
+creation_day_of_week_sin,Candidate Feature,float64,0,7,True
+creation_day_of_week_cos,Candidate Feature,float64,0,7,True
+creation_month_sin,Candidate Feature,float64,0,9,True
+creation_month_cos,Candidate Feature,float64,0,9,True
+merge_duration_hours,Target,float64,3513,8181,False
+log_merge_duration,Target,float64,3513,8181,False
+author_prior_pr_count,Candidate Feature,int64,0,1413,True
+author_prior_merged_count,Candidate Feature,int64,0,932,True
+author_days_since_first_pr,Candidate Feature,float64,0,10635,True
+author_historical_avg_hours,Excluded,float64,2362,4334,False
+author_historical_median_hours,Excluded,float64,2362,2166,False
+is_cold_start,Candidate Feature,int64,0,2,True
+author_pr_count_30d,Candidate Feature,int64,0,415,True
+author_merged_count_30d,Candidate Feature,int64,0,321,True
+author_avg_merge_hours_30d,Excluded,float64,2720,4718,False
+author_median_merge_hours_30d,Excluded,float64,2720,3105,False
+author_pr_count_90d,Candidate Feature,int64,0,623,True
+author_merged_count_90d,Candidate Feature,int64,0,524,True
+author_avg_merge_hours_90d,Excluded,float64,2429,4611,False
+author_median_merge_hours_90d,Excluded,float64,2429,2630,False
+repo_prior_merged_count,Candidate Feature,int64,0,4436,True
+repo_historical_avg_hours,Excluded,float64,1,4435,False
+repo_historical_median_hours,Excluded,float64,1,1057,False
+author_type_prior_merged_count,Candidate Feature,int64,0,3746,True
+author_type_historical_avg_hours,Excluded,float64,2,4171,False
+author_type_historical_median_hours,Excluded,float64,2,1038,False
+repo_merged_count_30d,Candidate Feature,int64,0,1322,True
+repo_avg_merge_hours_30d,Excluded,float64,1,5895,False
+repo_merged_count_90d,Candidate Feature,int64,0,2434,True
+repo_avg_merge_hours_90d,Excluded,float64,1,5400,False
+author_filled_avg_hours,Alternative Feature,float64,0,5684,False
+author_filled_median_hours,Candidate Feature,float64,0,2656,True
+author_filled_avg_hours_90d,Alternative Feature,float64,0,5990,False
+author_filled_median_hours_90d,Candidate Feature,float64,0,3153,True
+author_filled_avg_hours_30d,Alternative Feature,float64,0,6212,False
+author_filled_median_hours_30d,Candidate Feature,float64,0,3729,True
+is_cold_start_90d,Candidate Feature,int64,0,2,True
+is_cold_start_30d,Candidate Feature,int64,0,2,True
+author_smoothed_avg_hours,Candidate Feature,float64,0,8049,True
+author_smoothed_avg_hours_90d,Candidate Feature,float64,0,8137,True
+author_smoothed_avg_hours_30d,Candidate Feature,float64,0,8224,True
+repo_filled_avg_hours,Candidate Feature,float64,0,4436,True
+repo_filled_median_hours,Candidate Feature,float64,0,1058,True
+author_type_filled_avg_hours,Candidate Feature,float64,0,4172,True
+author_type_filled_median_hours,Candidate Feature,float64,0,1039,True
+repo_filled_avg_hours_90d,Candidate Feature,float64,0,5401,True
+repo_filled_avg_hours_30d,Candidate Feature,float64,0,5896,True
